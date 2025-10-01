@@ -1,0 +1,352 @@
+/* --- RESET BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores inspiradas no vanholtz.co (Dark/Minimalist) */
+    --background-dark: #101010; /* Fundo muito escuro */
+    --text-light: #fefefe;    /* Texto principal (quase branco) */
+    --primary-color: #007bff; /* Azul vibrante para links/destaques */
+    --accent-color: #555555;  /* Cor secundária/detalhes */
+    
+    /* Tipografia */
+    --font-family: 'Inter', 'Arial', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.7;
+    color: var(--text-light);
+    background-color: var(--background-dark);
+    scroll-behavior: smooth;
+}
+
+/* Estrutura de Conteúdo: Limita a largura do conteúdo central */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--text-light); /* Brilha um pouco no hover */
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+.main-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: rgba(16, 16, 16, 0.95); 
+    padding: 20px 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--accent-color); /* Linha fina de separação */
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-list a {
+    color: var(--text-light);
+    font-weight: 500;
+    position: relative;
+    /* Estilo sutil do link */
+    opacity: 0.8;
+}
+
+.nav-list a:hover {
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+/* --- SEÇÃO HERO (INÍCIO) --- */
+.hero-section {
+    min-height: 80vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 100px;
+    padding-bottom: 50px;
+}
+
+.hero-section h1 {
+    font-size: 4rem; 
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.highlight-text {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--accent-color);
+    max-width: 600px;
+}
+
+/* --- SEÇÕES GERAIS --- */
+.section {
+    padding: 100px 20px; /* Amplo espaçamento para o minimalismo */
+    border-top: 1px solid var(--accent-color);
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px;
+    color: var(--text-light);
+}
+
+.section-content {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+.section-content p {
+    margin-bottom: 20px;
+}
+
+/* --- SEÇÃO SOBRE MIM --- */
+.cta-about {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.text-link {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.text-link:hover {
+    background-color: var(--primary-color);
+    color: var(--background-dark);
+}
+
+/* --- SEÇÃO HABILIDADES --- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill-group h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+}
+
+.skill-list {
+    list-style: none;
+    font-size: 1.1rem;
+}
+
+.skill-list li {
+    margin-bottom: 10px;
+    padding-left: 15px;
+    position: relative;
+    color: var(--accent-color);
+}
+
+.skill-list li::before {
+    content: "•"; 
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+    margin-left: -1em;
+}
+
+.skill-group p {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+}
+
+/* --- SEÇÃO PROJETOS --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-card {
+    background-color: #1a1a1a; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    border-color: var(--primary-color);
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+}
+
+.tech-used {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    margin: 15px 0;
+}
+
+.project-links a {
+    margin-right: 15px;
+    font-weight: 500;
+}
+
+/* --- SEÇÃO CONTATO --- */
+.contact-intro {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: var(--accent-color);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    background-color: #252525;
+    border: 1px solid #3a3a3a;
+    color: var(--text-light);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.cta-button {
+    background-color: var(--primary-color);
+    color: var(--background-dark);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #0056b3; 
+    color: var(--text-light);
+}
+
+/* --- RODAPÉ --- */
+footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--accent-color);
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+.footer-content a {
+    color: var(--accent-color);
+    margin-left: 20px;
+}
+
+.footer-content a:hover {
+    color: var(--primary-color);
+}
+
+/* --- MEDIA QUERIES (RESPONSIVIDADE) --- */
+@media (max-width: 900px) {
+    .hero-section h1 {
+        font-size: 3rem;
+    }
+    .nav-list {
+        gap: 20px;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .footer-content a {
+        margin: 0 10px;
+    }
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
